@@ -115,24 +115,24 @@ export default function App() {
                       href={SITE_CONFIG.playStoreUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#34E0A1] px-7 py-3.5 text-sm font-extrabold text-[#062015] shadow-[0_10px_30px_rgba(52,224,161,0.28)] transition hover:scale-[1.02] hover:bg-[#4FF0B5]"
+                      className="btn-primary-lux btn-primary-glow group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-extrabold"
                     >
-                      <Play className="h-4 w-4 fill-current" />
-                      Get it on Google Play
+                      <Play className="h-4 w-4 fill-current transition-transform duration-300 group-hover:scale-110" />
+                      <span>Get it on Google Play</span>
                     </a>
                   ) : (
                     <button
                       onClick={() => openWaitlist('hero_primary')}
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#34E0A1] px-7 py-3.5 text-sm font-extrabold text-[#062015] shadow-[0_10px_30px_rgba(52,224,161,0.28)] transition hover:scale-[1.02] hover:bg-[#4FF0B5]"
+                      className="btn-primary-lux btn-primary-glow group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-extrabold"
                     >
-                      Join Launch Waitlist
-                      <ArrowRight className="h-4 w-4" />
+                      <span>Join Launch Waitlist</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                   )}
 
                   <a
                     href="#pricing"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#264A3B] bg-[#13261F]/90 px-6 py-3.5 text-sm font-bold text-[#DCEAE3] transition hover:border-[#34E0A1]/50 hover:text-white"
+                    className="btn-glass-lux inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold"
                   >
                     See Plans &amp; Paywall
                   </a>
@@ -309,23 +309,23 @@ export default function App() {
                         href={SITE_CONFIG.playStoreUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#34E0A1] px-7 py-3.5 text-sm font-extrabold text-[#062015] hover:bg-[#4FF0B5]"
+                        className="btn-primary-lux btn-primary-glow group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold"
                       >
-                        <Play className="h-4 w-4 fill-current" />
-                        Download on Google Play
+                        <Play className="h-4 w-4 fill-current transition-transform duration-300 group-hover:scale-110" />
+                        <span>Download on Google Play</span>
                       </a>
                     ) : (
                       <button
                         onClick={() => openWaitlist('final_banner')}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#34E0A1] px-7 py-3.5 text-sm font-extrabold text-[#062015] transition hover:bg-[#4FF0B5]"
+                        className="btn-primary-lux btn-primary-glow group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-extrabold"
                       >
-                        Join Launch Waitlist
-                        <ArrowRight className="h-4 w-4" />
+                        <span>Join Launch Waitlist</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                     )}
                     <button
                       onClick={() => navigate('support')}
-                      className="rounded-full border border-[#2C5645] bg-[#0F211B] px-6 py-3.5 text-sm font-bold text-[#DCEAE3] hover:border-[#34E0A1]/50"
+                      className="btn-glass-lux rounded-full px-6 py-3.5 text-sm font-bold"
                     >
                       Contact Creator
                     </button>

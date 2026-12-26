@@ -31,30 +31,40 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
           </p>
 
           {/* Billing Cycle Toggle */}
-          <div className="mt-7 inline-flex items-center gap-1 rounded-full border border-[#264A3B] bg-[#0F211B] p-1">
+          <div className="mt-7 inline-flex items-center gap-1 rounded-full border border-[#264A3B] bg-[#0F211B]/90 p-1 shadow-[0_10px_28px_rgba(0,0,0,0.4)]">
             <button
               onClick={() => setCycle('monthly')}
-              className={`rounded-full px-5 py-2 text-xs font-bold transition ${
-                cycle === 'monthly'
-                  ? 'bg-[#34E0A1] text-[#062015]'
-                  : 'text-[#9EB9AC] hover:text-white'
+              className={`relative rounded-full px-5 py-2 text-xs font-bold transition-colors ${
+                cycle === 'monthly' ? 'text-[#051c13]' : 'text-[#9EB9AC] hover:text-white'
               }`}
             >
-              Monthly
+              {cycle === 'monthly' && (
+                <motion.span
+                  layoutId="billing-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#42f0b0] to-[#26c990] shadow-[0_4px_18px_rgba(52,224,161,0.4)]"
+                />
+              )}
+              <span className="relative z-10">Monthly</span>
             </button>
             <button
               onClick={() => setCycle('yearly')}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition ${
-                cycle === 'yearly'
-                  ? 'bg-[#34E0A1] text-[#062015]'
-                  : 'text-[#9EB9AC] hover:text-white'
+              className={`relative inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-colors ${
+                cycle === 'yearly' ? 'text-[#051c13]' : 'text-[#9EB9AC] hover:text-white'
               }`}
             >
-              Yearly
+              {cycle === 'yearly' && (
+                <motion.span
+                  layoutId="billing-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#42f0b0] to-[#26c990] shadow-[0_4px_18px_rgba(52,224,161,0.4)]"
+                />
+              )}
+              <span className="relative z-10">Yearly</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                className={`relative z-10 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                   cycle === 'yearly'
-                    ? 'bg-[#062015]/15 text-[#062015]'
+                    ? 'bg-[#051c13]/15 text-[#051c13]'
                     : 'bg-[#E5B94C]/20 text-[#F0C65B]'
                 }`}
               >
@@ -144,10 +154,10 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
                     onClick={() =>
                       onOpenWaitlist(`pricing_${tier.id}_${cycle}`)
                     }
-                    className={`w-full rounded-2xl py-3.5 text-sm font-extrabold transition active:scale-[0.98] ${
+                    className={`w-full rounded-2xl py-3.5 text-sm font-extrabold ${
                       tier.highlighted
-                        ? 'bg-[#34E0A1] text-[#062015] hover:bg-[#4FF0B5]'
-                        : 'border border-[#2B5242] bg-[#0F211B] text-white hover:border-[#34E0A1]/60 hover:bg-[#163127]'
+                        ? 'btn-primary-lux btn-primary-glow'
+                        : 'btn-glass-lux'
                     }`}
                   >
                     {tier.ctaLabel}
@@ -162,10 +172,10 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={() => setShowPaywallPreview(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#E5B94C]/40 bg-[#231D0E]/90 px-5 py-2.5 text-xs font-bold text-[#F5D275] transition hover:border-[#E5B94C] hover:bg-[#2C2411]"
+            className="btn-gold-lux group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold"
           >
-            <Smartphone className="h-4 w-4" />
-            Preview In-App Pro Paywall
+            <Smartphone className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+            <span>Preview In-App Pro Paywall</span>
           </button>
           <span className="inline-flex items-center gap-1.5 text-xs text-[#8AA799]">
             <ShieldCheck className="h-4 w-4 text-[#34E0A1]" />
@@ -308,7 +318,7 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
                   setShowPaywallPreview(false);
                   onOpenWaitlist(`paywall_modal_${selectedPlan}`);
                 }}
-                className="mt-5 w-full rounded-2xl bg-[#34E0A1] py-3.5 text-sm font-extrabold text-[#062015] transition hover:bg-[#4FF0B5]"
+                className="btn-primary-lux btn-primary-glow mt-5 w-full rounded-2xl py-3.5 text-sm font-extrabold"
               >
                 Notify Me When Launch Price Drops
               </button>

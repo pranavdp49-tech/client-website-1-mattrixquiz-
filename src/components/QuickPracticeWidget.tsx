@@ -73,17 +73,17 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={() => onOpenWaitlist('quick_practice_done')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#34E0A1] px-6 py-3 text-sm font-extrabold text-[#062015] transition hover:bg-[#4EEBAD]"
+                  className="btn-primary-lux btn-primary-glow group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold"
                 >
-                  Get MatrixQuiz at Launch
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Get MatrixQuiz at Launch</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
                 <button
                   onClick={handleRestart}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#264A3B] bg-[#13261F] px-5 py-3 text-sm font-bold text-[#CDE2D8] transition hover:border-[#34E0A1]/50 hover:text-white"
+                  className="btn-glass-lux group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold"
                 >
-                  <RotateCcw className="h-4 w-4" />
-                  Retry Quiz
+                  <RotateCcw className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45" />
+                  <span>Retry Quiz</span>
                 </button>
               </div>
             </motion.div>
@@ -108,10 +108,10 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
                   </div>
                   <button
                     onClick={handleRestart}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#264A3B] bg-[#0D1E18] px-3 py-1.5 text-xs font-semibold text-[#B9CEC3] hover:text-white"
+                    className="btn-glass-lux group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    Reset
+                    <RotateCcw className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-45" />
+                    <span>Reset</span>
                   </button>
                 </div>
 
@@ -129,10 +129,10 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
                     const isPicked = selected === idx;
                     const isCorrect = idx === current.correctIndex;
                     let cardStyle =
-                      'border-[#264A3B] bg-[#152B23] text-[#E6F2EC] hover:border-[#34E0A1]/60 hover:bg-[#1A352B]';
+                      'border-[#264A3B] bg-[#152B23] text-[#E6F2EC] hover:border-[#34E0A1]/70 hover:bg-[#1A352B] hover:shadow-[0_8px_24px_-8px_rgba(52,224,161,0.22)]';
                     if (selected !== null) {
                       if (isCorrect) {
-                        cardStyle = 'border-[#34E0A1] bg-[#34E0A1]/15 text-white';
+                        cardStyle = 'border-[#34E0A1] bg-[#34E0A1]/15 text-white shadow-[0_0_24px_rgba(52,224,161,0.18)]';
                       } else if (isPicked && !isCorrect) {
                         cardStyle = 'border-[#F07C74] bg-[#3D1D22] text-[#FFD7D4]';
                       } else {
@@ -141,14 +141,17 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
                     }
 
                     return (
-                      <button
+                      <motion.button
                         key={opt}
                         onClick={() => handleSelect(idx)}
                         disabled={selected !== null}
-                        className={`flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-sm font-semibold transition-all ${cardStyle}`}
+                        whileHover={selected === null ? { x: 4 } : undefined}
+                        whileTap={selected === null ? { scale: 0.985 } : undefined}
+                        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                        className={`flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-sm font-semibold transition-colors ${cardStyle}`}
                       >
                         <span
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                             selected !== null && isCorrect
                               ? 'bg-[#34E0A1] text-[#062015]'
                               : selected !== null && isPicked && !isCorrect
@@ -165,7 +168,7 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
                         {selected !== null && isPicked && !isCorrect && (
                           <XCircle className="h-5 w-5 shrink-0 text-[#F07C74]" />
                         )}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
@@ -194,10 +197,10 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
                       </p>
                       <button
                         onClick={handleNext}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#34E0A1] px-5 py-2 text-xs font-extrabold text-[#062015] hover:bg-[#4EEBAD]"
+                        className="btn-primary-lux group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-extrabold"
                       >
-                        {step + 1 === QUICK_PRACTICE_QUESTIONS.length ? 'See Score' : 'Next'}
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <span>{step + 1 === QUICK_PRACTICE_QUESTIONS.length ? 'See Score' : 'Next'}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                     </div>
                   )}

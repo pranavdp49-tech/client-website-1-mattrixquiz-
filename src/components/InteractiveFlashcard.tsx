@@ -221,18 +221,18 @@ export function InteractiveFlashcard() {
           <button
             onClick={() => handleAnswer('learn')}
             disabled={isComplete}
-            className="flex items-center justify-center gap-2 rounded-2xl border border-[#73373D] bg-[#3D1D22] py-3 text-sm font-bold text-[#F59C95] transition hover:bg-[#4D242B] active:scale-[0.98] disabled:opacity-40"
+            className="btn-danger-lux group flex items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Learn
+            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+            <span>Learn</span>
           </button>
           <button
             onClick={() => handleAnswer('know')}
             disabled={isComplete}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-[#34E0A1] py-3 text-sm font-extrabold text-[#062015] transition hover:bg-[#4DF0B3] active:scale-[0.98] disabled:opacity-40"
+            className="btn-primary-lux group flex items-center justify-center gap-2 rounded-2xl py-3 text-sm font-extrabold"
           >
-            Know
-            <ArrowRight className="h-4 w-4" />
+            <span>Know</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
 
@@ -241,20 +241,20 @@ export function InteractiveFlashcard() {
           <button
             onClick={handleUndo}
             disabled={index === 0}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#264A3B] bg-[#13261F] text-[#9EB9AC] transition hover:border-[#34E0A1]/50 hover:text-white disabled:opacity-35"
+            className="btn-glass-lux group inline-flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-35"
             aria-label="Undo last card"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45" />
           </button>
           <span className="text-[11px] font-medium text-[#709182]">
             Tap card to flip • Web Audio enabled
           </span>
           <button
             onClick={handleShuffle}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#264A3B] bg-[#13261F] text-[#9EB9AC] transition hover:border-[#34E0A1]/50 hover:text-white"
+            className="btn-glass-lux group inline-flex h-9 w-9 items-center justify-center rounded-full"
             aria-label="Shuffle cards"
           >
-            <Shuffle className="h-4 w-4" />
+            <Shuffle className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
           </button>
         </div>
       </div>

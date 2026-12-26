@@ -34,23 +34,33 @@ export function ImportEngineDemo() {
         </div>
 
         {/* 4 Import Mode Pills (echoing Home screen card) */}
-        <div className="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 rounded-3xl border border-[#264A3B] bg-[#10221B] p-3 sm:grid-cols-4">
+        <div className="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 rounded-3xl border border-[#264A3B] bg-[#10221B]/90 p-3 shadow-[0_14px_40px_rgba(0,0,0,0.35)] sm:grid-cols-4">
           {IMPORT_MODES.map((item) => {
             const Icon = MODE_ICONS[item.id];
             const isActive = item.id === activeId;
             return (
-              <button
+              <motion.button
                 key={item.id}
                 onClick={() => setActiveId(item.id)}
-                className={`relative flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-sm font-bold transition-all ${
-                  isActive
-                    ? 'border-[#34E0A1]/70 bg-[#17362A] text-[#34E0A1] shadow-[0_0_24px_rgba(52,224,161,0.16)]'
-                    : 'border-[#1E3A2E] bg-[#13261F]/70 text-[#A8C2B5] hover:border-[#2C5544] hover:text-white'
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                className={`relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl px-3 py-4 text-sm font-bold transition-colors ${
+                  isActive ? 'text-[#34E0A1]' : 'text-[#A8C2B5] hover:text-white'
                 }`}
               >
-                <Icon className="h-5 w-5" />
-                <span>{item.label}</span>
-              </button>
+                {isActive && (
+                  <motion.span
+                    layoutId="import-active-tab"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-2xl border border-[#34E0A1]/70 bg-gradient-to-b from-[#1A4232] to-[#132E23] shadow-[0_0_28px_rgba(52,224,161,0.22),inset_0_1px_0_rgba(255,255,255,0.12)]"
+                  />
+                )}
+                {!isActive && (
+                  <span className="absolute inset-0 rounded-2xl border border-[#1E3A2E] bg-[#13261F]/60 transition-colors hover:border-[#2E5C49]" />
+                )}
+                <Icon className="relative z-10 h-5 w-5" />
+                <span className="relative z-10">{item.label}</span>
+              </motion.button>
             );
           })}
         </div>

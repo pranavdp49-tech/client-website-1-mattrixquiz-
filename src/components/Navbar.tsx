@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
@@ -11,6 +12,7 @@ interface NavbarProps {
 export function Navbar({ onOpenWaitlist, onNavigateHome, activeRoute }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,27 +55,38 @@ export function Navbar({ onOpenWaitlist, onNavigateHome, activeRoute }: NavbarPr
             onNavigateHome();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-2.5 text-left focus:outline-none"
+          className="group flex items-center gap-2.5 text-left focus:outline-none"
         >
           <img
             src="/fox-avatar.png"
             alt="MatrixQuiz fox mascot"
-            className="h-8 w-8 rounded-full ring-2 ring-[#34E0A1]/40"
+            className="h-8 w-8 rounded-full ring-2 ring-[#34E0A1]/40 transition-transform duration-300 group-hover:scale-110 group-hover:ring-[#34E0A1]"
           />
           <span className="text-lg font-extrabold tracking-tight text-white">
             Matrix<span className="text-[#34E0A1]">Quiz</span>
           </span>
         </button>
 
-        {/* Center pill links */}
-        <nav className="hidden items-center gap-1 rounded-full border border-[#1E3A2E] bg-[#0F211B]/80 p-1 md:flex">
+        {/* Center pill links with spring sliding hover indicator */}
+        <nav
+          className="hidden items-center gap-1 rounded-full border border-[#1E3A2E] bg-[#0F211B]/80 p-1 md:flex"
+          onMouseLeave={() => setHoveredHref(null)}
+        >
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleLinkClick(link.href)}
-              className="rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#B9CEC3] transition-colors hover:bg-[#19352A] hover:text-white"
+              onMouseEnter={() => setHoveredHref(link.href)}
+              className="relative rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#B9CEC3] transition-colors hover:text-white"
             >
-              {link.label}
+              {hoveredHref === link.href && (
+                <motion.span
+                  layoutId="nav-hover-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full border border-[#2F5B48] bg-[#19352A]"
+                />
+              )}
+              <span className="relative z-10">{link.label}</span>
             </button>
           ))}
         </nav>
@@ -89,18 +102,18 @@ export function Navbar({ onOpenWaitlist, onNavigateHome, activeRoute }: NavbarPr
               href={SITE_CONFIG.playStoreUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#34E0A1] px-4 py-2 text-xs font-bold text-[#062015] transition-transform hover:scale-[1.03] hover:bg-[#49EBAD]"
+              className="btn-primary-lux group inline-flex items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-extrabold"
             >
-              Get on Play Store
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Get on Play Store</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           ) : (
             <button
               onClick={() => onOpenWaitlist('navbar')}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#34E0A1] px-4 py-2 text-xs font-bold text-[#062015] transition-transform hover:scale-[1.03] hover:bg-[#49EBAD]"
+              className="btn-primary-lux group inline-flex items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-extrabold"
             >
-              Notify Me
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Notify Me</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           )}
         </div>
@@ -108,7 +121,7 @@ export function Navbar({ onOpenWaitlist, onNavigateHome, activeRoute }: NavbarPr
         {/* Mobile menu trigger */}
         <button
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#264A3B] bg-[#13261F] text-[#DCEAE3] md:hidden"
+          className="btn-glass-lux inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
