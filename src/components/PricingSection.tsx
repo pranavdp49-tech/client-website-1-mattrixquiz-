@@ -22,9 +22,9 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
             <Crown className="h-3.5 w-3.5" />
             Simple Plans &amp; Paywall
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
             Start free. Upgrade when you&apos;re ready to{' '}
-            <span className="text-[#34E0A1]">go unlimited.</span>
+            <span className="text-gradient-mint">go unlimited.</span>
           </h2>
           <p className="mt-3 text-base text-[#9EB9AC]">
             {SITE_CONFIG.pricing.announcementBanner}
@@ -80,12 +80,12 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
             const rawPrice = tier.price[cycle];
             const isTba = rawPrice === null;
             return (
-              <div
+              <motion.div
                 key={tier.id}
-                className={`relative flex flex-col justify-between rounded-[2rem] border p-6 transition-all sm:p-7 ${
-                  tier.highlighted
-                    ? 'border-[#34E0A1]/70 bg-gradient-to-b from-[#163428] via-[#12261F] to-[#0E1E18] shadow-[0_20px_60px_rgba(52,224,161,0.12)]'
-                    : 'border-[#264A3B] bg-[#13261F]/90 hover:border-[#356350]'
+                whileHover={{ y: -5 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+                className={`relative flex flex-col justify-between rounded-[2rem] p-6 sm:p-7 ${
+                  tier.highlighted ? 'card-lux-pro' : 'card-lux'
                 }`}
               >
                 {tier.badge && (
@@ -163,7 +163,7 @@ export function PricingSection({ onOpenWaitlist }: PricingSectionProps) {
                     {tier.ctaLabel}
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -45,15 +45,15 @@ export function QuickPracticeWidget({ onOpenWaitlist }: QuickPracticeWidgetProps
             <Zap className="h-3.5 w-3.5" />
             Quick Practice
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Test drive the <span className="text-[#34E0A1]">quiz experience</span>
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
+            Test drive the <span className="text-gradient-mint">quiz experience</span>
           </h2>
           <p className="mt-2.5 text-base text-[#9EB9AC]">
             Three real questions straight from MatrixQuiz&apos;s Organic Chemistry &amp; Modern Physics decks.
           </p>
         </div>
 
-        <div className="rounded-[2rem] border border-[#264A3B] bg-[#11241D] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-7">
+        <div className="card-lux rounded-[2rem] p-5 sm:p-7">
           {isDone ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}

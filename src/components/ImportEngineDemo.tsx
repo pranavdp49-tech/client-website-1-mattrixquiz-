@@ -23,9 +23,9 @@ export function ImportEngineDemo() {
             <Sparkles className="h-3.5 w-3.5" />
             4-Way AI Study Engine
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
             From messy notes to a complete{' '}
-            <span className="text-[#34E0A1]">AI study kit</span>
+            <span className="text-gradient-mint">AI study kit</span>
           </h2>
           <p className="mt-3 text-base text-[#9EB9AC]">
             Import material the way you actually study. Click any input method below to see how

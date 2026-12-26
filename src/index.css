@@ -29,18 +29,121 @@
     margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: #091410;
+    background-color: #07110d;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52, 224, 161, 0.12), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 90% 25%, rgba(229, 185, 76, 0.06), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 10% 70%, rgba(52, 224, 161, 0.06), transparent 55%);
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(52, 224, 161, 0.16), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 92% 20%, rgba(229, 185, 76, 0.08), transparent 55%),
+      radial-gradient(ellipse 65% 45% at 8% 68%, rgba(52, 224, 161, 0.08), transparent 55%);
   }
 }
 
 /* Subtle dot grid for study-notebook texture */
 .bg-study-grid {
-  background-image: radial-gradient(rgba(52, 224, 161, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(52, 224, 161, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Subtle tactile film grain overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+}
+
+/* Drifting ambient aurora orbs */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translate3d(32px, -22px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(-26px, 18px, 0) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+.animate-aurora-slow {
+  animation: aurora-drift 22s ease-in-out infinite reverse;
+}
+
+/* Luminous mint gradient heading accent */
+.text-gradient-mint {
+  background: linear-gradient(115deg, #98ffd8 0%, #34e0a1 45%, #16b880 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(115deg, #ffeab0 0%, #f0c65b 55%, #d69c29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Modern frosted glass bento card */
+.card-lux {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 42, 33, 0.78) 0%, rgba(11, 25, 20, 0.88) 100%);
+  border: 1px solid rgba(52, 224, 161, 0.16);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 55px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-lux:hover {
+  border-color: rgba(52, 224, 161, 0.42);
+  box-shadow:
+    0 26px 65px -20px rgba(52, 224, 161, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.card-lux-amber {
+  position: relative;
+  background: linear-gradient(180deg, rgba(46, 37, 15, 0.72) 0%, rgba(22, 18, 9, 0.9) 100%);
+  border: 1px solid rgba(229, 185, 76, 0.28);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 55px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 232, 168, 0.12);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-lux-amber:hover {
+  border-color: rgba(240, 198, 91, 0.58);
+  box-shadow:
+    0 26px 65px -20px rgba(229, 185, 76, 0.2),
+    inset 0 1px 0 rgba(255, 238, 189, 0.18);
+}
+
+/* Highlighted Pro pricing card */
+.card-lux-pro {
+  position: relative;
+  background: linear-gradient(180deg, rgba(24, 58, 44, 0.9) 0%, rgba(12, 29, 22, 0.95) 60%, rgba(9, 21, 16, 0.98) 100%);
+  border: 1px solid rgba(52, 224, 161, 0.58);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 28px 80px -18px rgba(52, 224, 161, 0.24),
+    0 0 0 1px rgba(52, 224, 161, 0.18),
+    inset 0 1px 0 rgba(185, 255, 228, 0.28);
 }
 
 /* 3D card flip helpers */
@@ -68,7 +171,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #091410;
+  background: #07110d;
 }
 
 ::-webkit-scrollbar-thumb {

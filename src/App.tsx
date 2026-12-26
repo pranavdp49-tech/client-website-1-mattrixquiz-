@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
@@ -39,6 +39,8 @@ export default function App() {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [waitlistSource, setWaitlistSource] = useState<string | undefined>(undefined);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const onHash = () => setRoute(getRouteFromHash());
@@ -59,8 +61,18 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#F2F7F4]">
-      {/* Subtle background grid */}
-      <div className="bg-study-grid pointer-events-none fixed inset-0 opacity-25" />
+      {/* Thin emerald scroll progress rail */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#2dd49a] via-[#7fffd0] to-[#e5b94c] shadow-[0_0_12px_rgba(52,224,161,0.65)]"
+      />
+
+      {/* Ambient atmospheric backdrop: dot grid, grain, drifting aurora orbs */}
+      <div className="bg-study-grid pointer-events-none fixed inset-0 opacity-30" />
+      <div className="bg-noise pointer-events-none fixed inset-0" />
+      <div className="animate-aurora pointer-events-none fixed -top-32 left-[15%] h-[420px] w-[420px] rounded-full bg-[#34E0A1]/12 blur-[120px]" />
+      <div className="animate-aurora-slow pointer-events-none fixed top-[28%] -right-24 h-[380px] w-[380px] rounded-full bg-[#E5B94C]/8 blur-[130px]" />
+      <div className="animate-aurora pointer-events-none fixed bottom-[10%] -left-24 h-[360px] w-[360px] rounded-full bg-[#1db882]/10 blur-[120px]" />
 
       <Navbar
         activeRoute={route}
@@ -85,10 +97,10 @@ export default function App() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45 }}
-                  className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
+                  className="mt-6 text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[4rem]"
                 >
                   Turn your notes into a complete{' '}
-                  <span className="text-[#34E0A1]">AI study kit.</span>
+                  <span className="text-gradient-mint">AI study kit.</span>
                 </motion.h1>
 
                 <motion.p
@@ -174,49 +186,60 @@ export default function App() {
           {/* BENTO HIGHLIGHTS (Echoing Focus Areas & Library from screenshots) */}
           <section className="px-4 py-12">
             <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-3xl border border-[#E5B94C]/35 bg-[#211C0D]/80 p-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5B94C]/15 text-[#F0C65B]">
-                  <Target className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-bold text-white">Focus Areas</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#C9BA8D]">
-                  Automatically flags tricky terms like Chemical Thermo &amp; Design Principles so you
-                  review what matters most.
-                </p>
-              </div>
-
-              <div className="rounded-3xl border border-[#264A3B] bg-[#13261F] p-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#34E0A1]/15 text-[#34E0A1]">
-                  <FolderKanban className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-bold text-white">Organized Folders</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#9EB9AC]">
-                  Color-coded subject folders for Chemistry, Physics, and Mathematics with drag-and-drop
-                  reordering.
-                </p>
-              </div>
-
-              <div className="rounded-3xl border border-[#264A3B] bg-[#13261F] p-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#34E0A1]/15 text-[#34E0A1]">
-                  <Mic className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-bold text-white">Smart Notes + Voice</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#9EB9AC]">
-                  Clean bullet summaries paired with every deck, plus a focused editor with voice
-                  dictation support.
-                </p>
-              </div>
-
-              <div className="rounded-3xl border border-[#264A3B] bg-[#13261F] p-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#34E0A1]/15 text-[#34E0A1]">
-                  <WifiOff className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-bold text-white">Built for Commutes</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#9EB9AC]">
-                  Smooth Android performance, audio readout for hands-free revision, and offline-ready
-                  saved decks.
-                </p>
-              </div>
+              {[
+                {
+                  icon: Target,
+                  title: 'Focus Areas',
+                  desc: 'Automatically flags tricky terms like Chemical Thermo & Design Principles so you review what matters most.',
+                  amber: true,
+                },
+                {
+                  icon: FolderKanban,
+                  title: 'Organized Folders',
+                  desc: 'Color-coded subject folders for Chemistry, Physics, and Mathematics with drag-and-drop reordering.',
+                  amber: false,
+                },
+                {
+                  icon: Mic,
+                  title: 'Smart Notes + Voice',
+                  desc: 'Clean bullet summaries paired with every deck, plus a focused editor with voice dictation support.',
+                  amber: false,
+                },
+                {
+                  icon: WifiOff,
+                  title: 'Built for Commutes',
+                  desc: 'Smooth Android performance, audio readout for hands-free revision, and offline-ready saved decks.',
+                  amber: false,
+                },
+              ].map(({ icon: Icon, title, desc, amber }, idx) => (
+                <motion.div
+                  key={title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -5 }}
+                  className={`${amber ? 'card-lux-amber' : 'card-lux'} rounded-3xl p-5`}
+                >
+                  <div
+                    className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${
+                      amber
+                        ? 'bg-[#E5B94C]/18 text-[#F0C65B] shadow-[0_0_20px_rgba(229,185,76,0.2)]'
+                        : 'bg-[#34E0A1]/15 text-[#34E0A1] shadow-[0_0_20px_rgba(52,224,161,0.16)]'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-base font-bold tracking-tight text-white">{title}</h3>
+                  <p
+                    className={`mt-1.5 text-xs leading-relaxed ${
+                      amber ? 'text-[#C9BA8D]' : 'text-[#9EB9AC]'
+                    }`}
+                  >
+                    {desc}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </section>
 
