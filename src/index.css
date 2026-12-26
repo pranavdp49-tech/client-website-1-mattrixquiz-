@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #091410;
+  --color-forest: #0C1A15;
+  --color-pine: #13261F;
+  --color-pine-light: #183127;
+  --color-pine-border: #264A3B;
+  --color-mint: #34E0A1;
+  --color-mint-soft: #2DD49A;
+  --color-amber-gold: #E5B94C;
+  --color-amber-bright: #F0C65B;
+  --color-coral: #F07C74;
+  --color-crimson-bg: #3D1D22;
+}
+
+@layer base {
+  html {
+    background-color: #091410;
+    color: #F2F7F4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #091410;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52, 224, 161, 0.12), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 25%, rgba(229, 185, 76, 0.06), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 10% 70%, rgba(52, 224, 161, 0.06), transparent 55%);
+  }
+}
+
+/* Subtle dot grid for study-notebook texture */
+.bg-study-grid {
+  background-image: radial-gradient(rgba(52, 224, 161, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 3D card flip helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091410;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F3D31;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E5B49;
+}
