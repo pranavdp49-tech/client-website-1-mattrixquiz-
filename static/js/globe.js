@@ -67,7 +67,12 @@ export function initGlobe(card, canvas) {
   const mapSamples = isLowEnd ? 6500 : 12000;
   const stage = canvas.parentElement;
 
-  let width = Math.min(Math.max(canvas.offsetWidth, 280), 440);
+  const calcWidth = () => {
+    const minW = window.innerWidth < 640 ? 220 : 280;
+    const maxW = window.innerWidth < 640 ? 280 : 440;
+    return Math.min(Math.max(canvas.offsetWidth, minW), maxW);
+  };
+  let width = calcWidth();
   let phi = 0;
   let theta = 0.3;
   let targetOffsetX = 0;
@@ -76,6 +81,8 @@ export function initGlobe(card, canvas) {
   let dragStartY = null;
   let dragBaseX = 0;
   let dragBaseY = 0;
+  let dragPointerType = 'mouse';
+  let touchAxis = null;
   let inView = true;
   let rafId = 0;
 
@@ -132,7 +139,7 @@ export function initGlobe(card, canvas) {
   });
 
   window.addEventListener('resize', () => {
-    width = Math.min(Math.max(canvas.offsetWidth, 280), 440);
+    width = calcWidth();
   }, { passive: true });
 
   // Update colors in-place (no WebGL context destroy/recreate!)
@@ -148,25 +155,43 @@ export function initGlobe(card, canvas) {
     }
   });
 
-  // Pointer drag with capture
+  // Pointer drag (preserve vertical page scrolling on touchscreens)
   canvas.addEventListener('pointerdown', (e) => {
     dragStartX = e.clientX;
     dragStartY = e.clientY;
     dragBaseX = targetOffsetX;
     dragBaseY = theta;
-    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    dragPointerType = e.pointerType || 'mouse';
+    touchAxis = null;
+    if (dragPointerType !== 'touch') {
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+    }
     ensureRunning();
   });
   canvas.addEventListener('pointermove', (e) => {
     if (dragStartX === null) return;
-    targetOffsetX = dragBaseX + (e.clientX - dragStartX) / 130;
-    theta = Math.max(-0.5, Math.min(1.1, dragBaseY + (e.clientY - dragStartY) / 220));
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (dragPointerType === 'touch') {
+      if (touchAxis === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        touchAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (touchAxis !== 'x') return;
+      targetOffsetX = dragBaseX + dx / 130;
+      ensureRunning();
+      return;
+    }
+    targetOffsetX = dragBaseX + dx / 130;
+    theta = Math.max(-0.5, Math.min(1.1, dragBaseY + dy / 220));
     ensureRunning();
   });
   const endDrag = (e) => {
+    if (dragPointerType !== 'touch') {
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    }
     dragStartX = null;
     dragStartY = null;
-    try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    touchAxis = null;
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);

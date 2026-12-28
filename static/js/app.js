@@ -34,6 +34,14 @@
     }).catch(() => {});
   };
 
+  const syncThemeButtons = (theme) => {
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      const active = btn.dataset.setTheme === theme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  };
+
   let themeClickTimer = null;
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -51,65 +59,75 @@
     });
   });
 
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.setTheme;
+      if (next === 'dark' || next === 'light' || next === 'legacy') {
+        runRipple(btn, next);
+      }
+    });
+  });
+
+  syncThemeButtons(document.documentElement.getAttribute('data-theme') || 'dark');
+  window.addEventListener('mq-theme-change', (e) => syncThemeButtons(e.detail));
+
   /* ---------- 2. NAVBAR SCROLL & HALO SEGMENTED ---------- */
   const navShell = document.getElementById('navShell');
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
+  const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+
+  const setMobileMenu = (open) => {
+    if (!mobileMenu || !mobileBtn) return;
+    mobileMenu.hidden = !open;
+    if (mobileBackdrop) mobileBackdrop.hidden = !open;
+    mobileBtn.setAttribute('aria-expanded', String(open));
+  };
 
   if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener('click', () => {
-      const open = mobileMenu.hidden;
-      mobileMenu.hidden = !open;
-      mobileBtn.setAttribute('aria-expanded', String(open));
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileMenu(mobileMenu.hidden);
     });
-    mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        mobileMenu.hidden = true;
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
+    mobileMenu.querySelectorAll('a, [data-open-waitlist]').forEach((el) => {
+      el.addEventListener('click', () => setMobileMenu(false));
     });
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+    }
+    document.addEventListener('click', (e) => {
+      if (mobileMenu.hidden) return;
+      if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+        setMobileMenu(false);
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 820 && !mobileMenu.hidden) setMobileMenu(false);
+    }, { passive: true });
   }
 
-  const segGroup = document.getElementById('navSegmented');
-  const haloThumb = document.getElementById('navHaloThumb');
-  const segItems = segGroup ? Array.from(segGroup.querySelectorAll('.halo-item')) : [];
+  const notchNav = document.getElementById('notchNav');
+  const notchLinks = notchNav ? Array.from(notchNav.querySelectorAll('.notch-link')) : [];
   let lockUntil = 0;
 
-  const moveThumb = (activeEl) => {
-    if (!segGroup || !haloThumb || !activeEl) return;
-    const gr = segGroup.getBoundingClientRect();
-    const ir = activeEl.getBoundingClientRect();
-    haloThumb.style.width = `${ir.width}px`;
-    haloThumb.style.transform = `translate3d(${ir.left - gr.left}px, 0, 0)`;
-  };
-
+  let currentActiveId = 'home';
   const setActiveNav = (id) => {
-    let target = null;
-    for (const el of segItems) {
-      const active = el.dataset.section === id;
-      el.classList.toggle('is-active', active);
-      el.setAttribute('aria-checked', String(active));
-      if (active) target = el;
+    if (id === currentActiveId) return;
+    currentActiveId = id;
+    for (const el of notchLinks) {
+      el.classList.toggle('is-active', el.dataset.section === id);
     }
-    if (target) moveThumb(target);
   };
 
-  if (segItems.length > 0) {
-    requestAnimationFrame(() => moveThumb(segGroup.querySelector('.halo-item.is-active') || segItems[0]));
-    window.addEventListener('resize', () => {
-      moveThumb(segGroup.querySelector('.halo-item.is-active') || segItems[0]);
-    }, { passive: true });
-
-    segItems.forEach((el) => {
-      el.addEventListener('click', () => {
-        const sec = el.dataset.section;
-        if (sec) {
-          setActiveNav(sec);
-          lockUntil = Date.now() + 700;
-        }
-      });
+  notchLinks.forEach((el) => {
+    el.addEventListener('click', () => {
+      const sec = el.dataset.section;
+      if (sec) {
+        setActiveNav(sec);
+        lockUntil = Date.now() + 700;
+      }
     });
-  }
+  });
 
   const sectionIds = ['home', 'import', 'features', 'practice', 'pricing', 'faq'];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
@@ -252,6 +270,15 @@
     m.addEventListener('click', (e) => {
       if (e.target === m) closeModal(m);
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (mobileMenu && !mobileMenu.hidden) setMobileMenu(false);
+    if (waitlistModal && !waitlistModal.hidden) closeModal(waitlistModal);
+    if (paywallModal && !paywallModal.hidden) closeModal(paywallModal);
+    const am = document.getElementById('authModal');
+    if (am && !am.hidden) closeModal(am);
   });
 
   if (waitlistForm) {
@@ -591,30 +618,273 @@
     }
   }
 
-  /* ---------- 10. LAZY-LOADED WEBGL GLOBE ---------- */
+  /* ---------- 10b. POPOVER FORM FEEDBACK (Cult UI -> SQLite /api/feedback) ---------- */
+  const logoReveal = document.getElementById('logoReveal');
+  if (logoReveal) {
+    setTimeout(() => logoReveal.remove(), 2000);
+  }
+
+  const pofWrap = document.getElementById('feedbackPopover');
+  const openFbBtn = document.getElementById('openFeedbackBtn');
+  const closeFbBtn = document.getElementById('closeFeedbackBtn');
+  const fbForm = document.getElementById('feedbackForm');
+  const fbMessage = document.getElementById('feedbackMessage');
+  const fbError = document.getElementById('feedbackError');
+  const pofStarBtns = pofWrap ? Array.from(pofWrap.querySelectorAll('[data-pof-rating]')) : [];
+  let pofRating = 5;
+
+  const paintPofStars = (val) => {
+    pofRating = val;
+    pofStarBtns.forEach((b) => {
+      b.classList.toggle('is-active', Number(b.dataset.pofRating) <= val);
+    });
+  };
+  pofStarBtns.forEach((b) => {
+    b.addEventListener('click', () => paintPofStars(Number(b.dataset.pofRating)));
+  });
+
+  const setPofOpen = (open) => {
+    if (!pofWrap) return;
+    pofWrap.dataset.open = open ? 'true' : 'false';
+    if (openFbBtn) openFbBtn.setAttribute('aria-expanded', String(open));
+    if (open && fbMessage) setTimeout(() => fbMessage.focus(), 80);
+  };
+
+  const submitPopoverFeedback = async () => {
+    if (!pofWrap || !fbMessage) return;
+    const message = fbMessage.value.trim();
+    if (!message) {
+      fbError.textContent = 'Add a note';
+      fbError.hidden = false;
+      return;
+    }
+    fbError.hidden = true;
+    pofWrap.dataset.state = 'loading';
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rating: pofRating, email: '', message }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        pofWrap.dataset.state = 'idle';
+        fbError.textContent = data.message || 'Failed';
+        fbError.hidden = false;
+        return;
+      }
+      pofWrap.dataset.state = 'success';
+      setTimeout(() => {
+        setPofOpen(false);
+        setTimeout(() => {
+          pofWrap.dataset.state = 'idle';
+          fbMessage.value = '';
+          paintPofStars(5);
+        }, 220);
+      }, 1900);
+    } catch {
+      pofWrap.dataset.state = 'idle';
+      fbError.textContent = 'Error';
+      fbError.hidden = false;
+    }
+  };
+
+  if (openFbBtn) openFbBtn.addEventListener('click', () => setPofOpen(true));
+  if (closeFbBtn) closeFbBtn.addEventListener('click', () => setPofOpen(false));
+  if (fbForm) {
+    fbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pofWrap.dataset.state === 'idle') submitPopoverFeedback();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!pofWrap || pofWrap.dataset.open !== 'true') return;
+    if (e.key === 'Escape') setPofOpen(false);
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && pofWrap.dataset.state === 'idle') {
+      submitPopoverFeedback();
+    }
+  });
+
+  /* ---------- 10c. AUTH (Sign In / Create Account / Session) ---------- */
+  const navLoginBtn = document.getElementById('navLoginBtn');
+  const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+  const navUserChip = document.getElementById('navUserChip');
+  const navUserName = document.getElementById('navUserName');
+  const navLogoutBtn = document.getElementById('navLogoutBtn');
+  const authModal = document.getElementById('authModal');
+  const authModalTitle = document.getElementById('authModalTitle');
+  const authModalSub = document.getElementById('authModalSub');
+  const authForm = document.getElementById('authForm');
+  const authNameWrap = document.getElementById('authNameWrap');
+  const authName = document.getElementById('authName');
+  const authEmail = document.getElementById('authEmail');
+  const authPassword = document.getElementById('authPassword');
+  const authError = document.getElementById('authError');
+  const authSubmitText = document.getElementById('authSubmitText');
+  const authSwitchPrompt = document.getElementById('authSwitchPrompt');
+  const authSwitchBtn = document.getElementById('authSwitchBtn');
+  let authMode = 'register';
+
+  const setAuthUI = (user) => {
+    if (user && user.name) {
+      if (navLoginBtn) navLoginBtn.hidden = true;
+      if (navUserChip) navUserChip.hidden = false;
+      if (navUserName) navUserName.textContent = user.name;
+      if (mobileLoginBtn) mobileLoginBtn.textContent = `Signed in as ${user.name} (Log out)`;
+    } else {
+      if (navLoginBtn) navLoginBtn.hidden = false;
+      if (navUserChip) navUserChip.hidden = true;
+      if (mobileLoginBtn) mobileLoginBtn.textContent = 'Log in / Sign up';
+    }
+  };
+
+  const setAuthMode = (mode) => {
+    authMode = mode;
+    const isReg = mode === 'register';
+    if (authNameWrap) authNameWrap.hidden = !isReg;
+    if (authPassword) authPassword.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+    if (authModalTitle) authModalTitle.textContent = isReg ? 'Create your account' : 'Sign in to MatrixQuiz';
+    if (authModalSub) authModalSub.textContent = isReg ? 'Welcome! Please fill in the details to get started.' : 'Welcome back! Please sign in to continue.';
+    if (authSubmitText) authSubmitText.textContent = 'Continue';
+    if (authSwitchPrompt) authSwitchPrompt.textContent = isReg ? 'Already have an account?' : "Don't have an account?";
+    if (authSwitchBtn) authSwitchBtn.textContent = isReg ? 'Sign in' : 'Sign up';
+    if (authError) authError.hidden = true;
+  };
+
+  if (authSwitchBtn) {
+    authSwitchBtn.addEventListener('click', () => {
+      setAuthMode(authMode === 'register' ? 'login' : 'register');
+    });
+  }
+
+  if (authModal) {
+    authModal.querySelectorAll('[data-oauth]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!authError) return;
+        authError.textContent = `${btn.dataset.oauth} OAuth connects at launch — use email below for now.`;
+        authError.hidden = false;
+      });
+    });
+  }
+
+  const openAuth = (mode = 'login') => {
+    setAuthMode(mode);
+    openModal(authModal);
+    setTimeout(() => (mode === 'register' ? authName : authEmail)?.focus(), 60);
+  };
+
+  if (navLoginBtn) navLoginBtn.addEventListener('click', () => openAuth('login'));
+  if (mobileLoginBtn) {
+    mobileLoginBtn.addEventListener('click', async () => {
+      if (navUserChip && !navUserChip.hidden) {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        setAuthUI(null);
+      } else {
+        setMobileMenu(false);
+        openAuth('login');
+      }
+    });
+  }
+  if (navLogoutBtn) {
+    navLogoutBtn.addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      setAuthUI(null);
+    });
+  }
+  if (authModal) {
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeModal(authModal);
+    });
+  }
+
+  if (authForm) {
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+      const name = authName.value.trim();
+
+      if (authMode === 'register' && name.length < 2) {
+        authError.textContent = 'Please enter your name (at least 2 characters).';
+        authError.hidden = false;
+        return;
+      }
+      if (!EMAIL_RE.test(email)) {
+        authError.textContent = 'Please enter a valid email address.';
+        authError.hidden = false;
+        return;
+      }
+      if (password.length < 6) {
+        authError.textContent = 'Password must be at least 6 characters.';
+        authError.hidden = false;
+        return;
+      }
+      authError.hidden = true;
+
+      const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+      const body = authMode === 'register' ? { name, email, password } : { email, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          authError.textContent = data.message || 'Authentication failed.';
+          authError.hidden = false;
+          return;
+        }
+        setAuthUI(data.user);
+        authPassword.value = '';
+        closeModal(authModal);
+      } catch {
+        authError.textContent = 'Network error. Please try again.';
+        authError.hidden = false;
+      }
+    });
+  }
+
+  fetch('/api/auth/me')
+    .then((r) => r.json())
+    .then((d) => { if (d && d.ok && d.user) setAuthUI(d.user); })
+    .catch(() => {});
+
+  /* ---------- 10. LAZY-LOADED WEBGL GLOBE (desktop/tablet >= 768px only) ---------- */
   const globeCard = document.getElementById('globeCard');
   const globeCanvas = document.getElementById('globeCanvas');
   if (globeCard && globeCanvas) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileMq = window.matchMedia('(max-width: 767px)');
     if (!reducedMotion) {
       let loaded = false;
       const loadGlobe = () => {
-        if (loaded) return;
+        if (loaded || mobileMq.matches) return;
         loaded = true;
-        import('/static/js/globe.js')
+        import('/static/js/globe.js?v=2')
           .then((mod) => mod.initGlobe(globeCard, globeCanvas))
           .catch(() => {});
       };
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            io.disconnect();
-            loadGlobe();
-          }
-        }, { rootMargin: '220px' });
-        io.observe(globeCard);
-      } else {
-        loadGlobe();
+      const observeGlobe = () => {
+        if (mobileMq.matches || loaded) return;
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              loadGlobe();
+            }
+          }, { rootMargin: '220px' });
+          io.observe(globeCard);
+        } else {
+          loadGlobe();
+        }
+      };
+      observeGlobe();
+      if (mobileMq.addEventListener) {
+        mobileMq.addEventListener('change', (e) => {
+          if (!e.matches) observeGlobe();
+        });
       }
     }
   }

@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use askama::Template;
 use axum::extract::State;
-use axum::http::{header, HeaderValue, StatusCode};
+use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
@@ -21,7 +21,7 @@ use crate::data::{
     APP_GALLERY, CAROUSEL_COLUMNS, FAQ_ITEMS, HERO_FLASHCARDS, IMPORT_MODES,
     QUICK_PRACTICE_QUESTIONS, CarouselFeature, FaqItem, GalleryShot, ImportMode,
 };
-use crate::db::{is_valid_email, InsertResult, WaitlistDb};
+use crate::db::{is_valid_email, AuthUser, InsertResult, RegisterError, WaitlistDb};
 
 #[derive(Clone)]
 struct AppState {
@@ -224,6 +224,302 @@ async fn api_waitlist(
     }
 }
 
+#[derive(Deserialize)]
+struct FeedbackRequest {
+    #[serde(default = "default_rating")]
+    rating: u8,
+    #[serde(default)]
+    email: String,
+    message: String,
+}
+
+fn default_rating() -> u8 {
+    5
+}
+
+#[derive(Serialize)]
+struct FeedbackResponse {
+    ok: bool,
+    message: &'static str,
+}
+
+async fn api_feedback(
+    State(state): State<AppState>,
+    Json(payload): Json<FeedbackRequest>,
+) -> Response {
+    let msg = payload.message.trim();
+    if msg.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(FeedbackResponse {
+                ok: false,
+                message: "Please write a short message first.",
+            }),
+        )
+            .into_response();
+    }
+    let clean_msg: String = msg.chars().take(1000).collect();
+
+    let raw_email = payload.email.trim().to_ascii_lowercase();
+    let email_opt = if raw_email.is_empty() {
+        None
+    } else if is_valid_email(&raw_email) {
+        Some(raw_email)
+    } else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(FeedbackResponse {
+                ok: false,
+                message: "Please enter a valid email or leave it blank.",
+            }),
+        )
+            .into_response();
+    };
+
+    match state
+        .db
+        .insert_feedback(payload.rating, email_opt.as_deref(), &clean_msg)
+    {
+        Ok(_) => (
+            StatusCode::CREATED,
+            Json(FeedbackResponse {
+                ok: true,
+                message: "Thanks for your feedback!",
+            }),
+        )
+            .into_response(),
+        Err(err) => {
+            eprintln!("feedback db error: {err}");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(FeedbackResponse {
+                    ok: false,
+                    message: "Could not save feedback right now.",
+                }),
+            )
+                .into_response()
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct RegisterRequest {
+    name: String,
+    email: String,
+    password: String,
+}
+
+#[derive(Deserialize)]
+struct LoginRequest {
+    email: String,
+    password: String,
+}
+
+#[derive(Serialize)]
+struct AuthResponse {
+    ok: bool,
+    message: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    user: Option<AuthUser>,
+}
+
+const SESSION_COOKIE: &str = "mq_session";
+
+fn extract_cookie(headers: &HeaderMap, name: &str) -> Option<String> {
+    let cookie_header = headers.get(header::COOKIE)?.to_str().ok()?;
+    for part in cookie_header.split(';') {
+        let trimmed = part.trim();
+        if let Some(val) = trimmed.strip_prefix(&format!("{name}=")) {
+            if !val.is_empty() {
+                return Some(val.to_string());
+            }
+        }
+    }
+    None
+}
+
+fn build_session_cookie(token: &str) -> HeaderValue {
+    HeaderValue::from_str(&format!(
+        "{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age={}",
+        60 * 60 * 24 * 30
+    ))
+    .expect("valid cookie header")
+}
+
+fn clear_session_cookie() -> HeaderValue {
+    HeaderValue::from_static("mq_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
+}
+
+async fn api_register(
+    State(state): State<AppState>,
+    Json(payload): Json<RegisterRequest>,
+) -> Response {
+    let name: String = payload.name.trim().chars().take(60).collect();
+    if name.len() < 2 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(AuthResponse {
+                ok: false,
+                message: "Please enter your name (at least 2 characters).",
+                user: None,
+            }),
+        )
+            .into_response();
+    }
+
+    let email = payload.email.trim().to_ascii_lowercase();
+    if !is_valid_email(&email) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(AuthResponse {
+                ok: false,
+                message: "Please enter a valid email address.",
+                user: None,
+            }),
+        )
+            .into_response();
+    }
+
+    if payload.password.len() < 6 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(AuthResponse {
+                ok: false,
+                message: "Password must be at least 6 characters.",
+                user: None,
+            }),
+        )
+            .into_response();
+    }
+
+    match state.db.register_user(&name, &email, &payload.password) {
+        Ok((user, token)) => {
+            let mut resp = (
+                StatusCode::CREATED,
+                Json(AuthResponse {
+                    ok: true,
+                    message: "Account created!",
+                    user: Some(user),
+                }),
+            )
+                .into_response();
+            resp.headers_mut()
+                .insert(header::SET_COOKIE, build_session_cookie(&token));
+            resp
+        }
+        Err(RegisterError::DuplicateEmail) => (
+            StatusCode::CONFLICT,
+            Json(AuthResponse {
+                ok: false,
+                message: "An account with this email already exists.",
+                user: None,
+            }),
+        )
+            .into_response(),
+        Err(RegisterError::Db(err)) => {
+            eprintln!("register db error: {err}");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(AuthResponse {
+                    ok: false,
+                    message: "Could not create account right now.",
+                    user: None,
+                }),
+            )
+                .into_response()
+        }
+    }
+}
+
+async fn api_login(
+    State(state): State<AppState>,
+    Json(payload): Json<LoginRequest>,
+) -> Response {
+    let email = payload.email.trim().to_ascii_lowercase();
+    if !is_valid_email(&email) || payload.password.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(AuthResponse {
+                ok: false,
+                message: "Enter your email and password.",
+                user: None,
+            }),
+        )
+            .into_response();
+    }
+
+    match state.db.login_user(&email, &payload.password) {
+        Ok(Some((user, token))) => {
+            let mut resp = (
+                StatusCode::OK,
+                Json(AuthResponse {
+                    ok: true,
+                    message: "Welcome back!",
+                    user: Some(user),
+                }),
+            )
+                .into_response();
+            resp.headers_mut()
+                .insert(header::SET_COOKIE, build_session_cookie(&token));
+            resp
+        }
+        Ok(None) => (
+            StatusCode::UNAUTHORIZED,
+            Json(AuthResponse {
+                ok: false,
+                message: "Invalid email or password.",
+                user: None,
+            }),
+        )
+            .into_response(),
+        Err(err) => {
+            eprintln!("login db error: {err}");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(AuthResponse {
+                    ok: false,
+                    message: "Could not sign in right now.",
+                    user: None,
+                }),
+            )
+                .into_response()
+        }
+    }
+}
+
+async fn api_logout(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Some(token) = extract_cookie(&headers, SESSION_COOKIE) {
+        let _ = state.db.delete_session(&token);
+    }
+    let mut resp = (
+        StatusCode::OK,
+        Json(AuthResponse {
+            ok: true,
+            message: "Signed out.",
+            user: None,
+        }),
+    )
+        .into_response();
+    resp.headers_mut()
+        .insert(header::SET_COOKIE, clear_session_cookie());
+    resp
+}
+
+async fn api_me(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let user = extract_cookie(&headers, SESSION_COOKIE)
+        .and_then(|token| state.db.get_session_user(&token).ok().flatten());
+    Json(AuthResponse {
+        ok: user.is_some(),
+        message: if user.is_some() {
+            "Signed in."
+        } else {
+            "Not signed in."
+        },
+        user,
+    })
+    .into_response()
+}
+
 async fn health() -> &'static str {
     "ok"
 }
@@ -256,6 +552,11 @@ async fn main() {
         .route("/delete-account", get(delete_account))
         .route("/support", get(support))
         .route("/api/waitlist", post(api_waitlist))
+        .route("/api/feedback", post(api_feedback))
+        .route("/api/auth/register", post(api_register))
+        .route("/api/auth/login", post(api_login))
+        .route("/api/auth/logout", post(api_logout))
+        .route("/api/auth/me", get(api_me))
         .route("/health", get(health))
         .nest("/static", static_router)
         .layer(CompressionLayer::new())

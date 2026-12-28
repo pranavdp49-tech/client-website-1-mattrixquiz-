@@ -14,19 +14,19 @@
       <div class="carousel-col" data-col="{{ loop.index0 }}">
         {% for item in col %}
         <div class="carousel-item" style="--item-idx: {{ loop.index0 }};">
-          <div class="carousel-icon tone-{{ item.tone }}">
+          <span class="carousel-glyph" aria-hidden="true">
             {% match item.icon %}
-              {% when "scan" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-              {% when "sparkles" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              {% when "file" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-              {% when "layers" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
-              {% when "target" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-              {% when "wifi-off" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
-              {% when "book" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-              {% when "mic" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-              {% else %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              {% when "scan" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v2.5H5.5V9H3V3zm12 0h6v6h-2.5V5.5H15V3zM3 15h2.5v3.5H9V21H3v-6zm15.5 3.5V15H21v6h-6v-2.5h3.5zM6 10.75h12v2.5H6z"/></svg>
+              {% when "sparkles" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2zm7 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>
+              {% when "file" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 12h8v2H8v-2zm0 4h5.5v2H8v-2z"/></svg>
+              {% when "layers" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 12.6L4.2 10.7 2 11.8 12 17l10-5.2-2.2-1.1L12 14.6zm0 4.4l-7.8-3.9L2 16.2 12 21.4l10-5.2-2.2-1.1L12 19z"/></svg>
+              {% when "target" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 17a7 7 0 1 1 7-7 7 7 0 0 1-7 7zm0-11a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm0 5.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/></svg>
+              {% when "wifi-off" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              {% when "book" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h6a3 3 0 0 1 2 .78A3 3 0 0 1 14 3h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6a2 2 0 0 0-1.6.8L12 20.5l-.4-.7A2 2 0 0 0 10 19H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v12h5a4 4 0 0 1 1 .13V6a1 1 0 0 0-1-1H5zm9 0a1 1 0 0 0-1 1v11.13A4 4 0 0 1 14 17h5V5h-5z"/></svg>
+              {% when "mic" %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3.5 3.5 0 0 0-3.5 3.5v6a3.5 3.5 0 0 0 7 0v-6A3.5 3.5 0 0 0 12 2zM5 11.5a7 7 0 0 0 6 6.92V21H8v2h8v-2h-3v-2.58a7 7 0 0 0 6-6.92h-2a5 5 0 0 1-10 0H5z"/></svg>
+              {% else %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
             {% endmatch %}
-          </div>
+          </span>
           <span class="carousel-label">{{ item.name }}</span>
         </div>
         {% endfor %}
@@ -41,25 +41,17 @@
   <div class="container hero-grid">
     <div>
       {% if cfg.is_live %}
-      <div class="countdown-pill is-live">
-        <span class="live-dot"></span>
-        Live now on Google Play Store
-      </div>
+      <p class="hero-meta-line"><span class="live-dot"></span>Available on Google Play</p>
       {% else %}
-      <div class="countdown-pill" data-countdown="{{ cfg.launch_date_iso }}">
-        <svg class="icon-sm amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-        <span>Play Store Launch in</span>
-        <span class="countdown-time" id="countdownTime">00d : 00h : 00m : 00s</span>
-      </div>
+      <p class="hero-meta-line" data-countdown="{{ cfg.launch_date_iso }}">
+        Launching in <span class="countdown-time" id="countdownTime">00d : 00h : 00m : 00s</span>
+      </p>
       {% endif %}
 
-      <h2 class="hero-title">
-        Turn your notes into a complete <span class="accent">AI study kit.</span>
-      </h2>
+      <h2 class="hero-title">Notes in.<br />Quizzes out.</h2>
       <p class="hero-lead">
-        Scan textbook pages, drop images, upload Docx files, or paste raw notes.
-        <strong>MatrixQuiz</strong> instantly builds swipeable flashcards, adaptive MCQ quizzes,
-        and Smart Notes in a calm, distraction-free dark workspace.
+        Scan textbook pages, drop screenshots, upload .docx files, or paste raw text.
+        MatrixQuiz builds flashcards, MCQ quizzes, and structured summaries in seconds.
       </p>
 
       <div class="hero-ctas">
@@ -71,8 +63,7 @@
         <form class="liquid-waitlist" data-waitlist-source="hero_primary" data-state="idle" novalidate>
           <div class="liquid-pill">
             <button type="button" class="liquid-trigger">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              <span>Join Launch Waitlist</span>
+              <span>Join waitlist</span>
             </button>
             <input type="email" class="liquid-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address for waitlist" />
             <span class="liquid-status">
@@ -81,31 +72,29 @@
             </span>
           </div>
           <button type="submit" class="liquid-submit" aria-label="Submit waitlist email">
+            <span class="liquid-submit-label">Notify Me</span>
             <svg class="icon-arrow icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             <svg class="icon-err icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
           </button>
         </form>
         {% endif %}
-        <a href="#pricing" class="btn-secondary btn-lg">See Plans &amp; Paywall</a>
+        <a href="#pricing" class="hero-text-link">View pricing →</a>
       </div>
 
-      <div class="micro-grid">
-        <div class="micro-card">
-          <svg class="icon-sm accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-          <p class="micro-title">4 Import Modes</p>
-          <p class="micro-sub">Scan · Img · Docx · Paste</p>
+      <dl class="hero-specs">
+        <div class="hero-spec">
+          <dt>4</dt>
+          <dd>Import modes</dd>
         </div>
-        <div class="micro-card">
-          <svg class="icon-sm accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-          <p class="micro-title">3 Free / Day</p>
-          <p class="micro-sub">AI Study Kits</p>
+        <div class="hero-spec">
+          <dt>3 / day</dt>
+          <dd>Free study kits</dd>
         </div>
-        <div class="micro-card">
-          <svg class="icon-sm accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-          <p class="micro-title">Smart Notes</p>
-          <p class="micro-sub">Auto Summaries</p>
+        <div class="hero-spec">
+          <dt>Offline</dt>
+          <dd>Saved decks</dd>
         </div>
-      </div>
+      </dl>
     </div>
 
     <!-- Right Interactive WebGL Globe (lazy-loaded + static fallback) -->
@@ -149,140 +138,24 @@
   </div>
 </section>
 
-<!-- 3. 4-WAY IMPORT ENGINE DEMO -->
-<section class="section-pad">
+<!-- 3. INTERACTIVE QUICK PRACTICE QUIZ & FLASHCARD -->
+<section id="practice" class="section-pad">
   <div class="container">
     <div class="section-head">
       <div class="section-badge">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-        4-Way AI Study Engine
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        Quick Practice
       </div>
-      <h2 class="section-title">From messy notes to a complete <span class="accent">AI study kit</span></h2>
-      <p class="section-desc">
-        Import material the way you actually study. Click any input method below to see how
-        MatrixQuiz builds flashcards, quizzes, and Smart Notes in seconds.
-      </p>
+      <h2 class="section-title">Test drive the <span class="accent">quiz experience</span></h2>
+      <p class="section-desc">Try both the adaptive MCQ quiz and the swipeable 3D flashcard deck straight from Modern Physics &amp; Organic Chemistry.</p>
     </div>
 
-    <div class="import-tabs" role="tablist" aria-label="Import mode switcher">
-      {% for mode in import_modes %}
-      <button
-        type="button"
-        role="tab"
-        aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
-        aria-controls="import-panel-{{ mode.id }}"
-        class="import-tab{% if loop.first %} is-active{% endif %}"
-        data-import-tab="{{ mode.id }}"
-      >
-        {% match mode.icon %}
-          {% when "scan" %}<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-          {% when "image" %}<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-          {% when "file" %}<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-          {% else %}<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
-        {% endmatch %}
-        <span>{{ mode.label }}</span>
-      </button>
-      {% endfor %}
+    <div class="practice-grid">
+      <div class="quiz-card" id="quizWidget"></div>
+      <div class="fc-shell" id="flashcardWidget"></div>
     </div>
-
-    {% for mode in import_modes %}
-    <div
-      id="import-panel-{{ mode.id }}"
-      class="import-panel"
-      role="tabpanel"
-      data-import-panel="{{ mode.id }}"
-      {% if !loop.first %}hidden{% endif %}
-    >
-      <div class="panel-card panel-input">
-        <div>
-          <span class="pill-amber">Input · {{ mode.label }}</span>
-          <h3 class="panel-title">{{ mode.input_title }}</h3>
-          <p class="panel-sub">{{ mode.input_subtitle }}</p>
-          <div class="snippet-box">{{ mode.raw_snippet }}</div>
-        </div>
-        <p class="panel-foot">Plus <strong>+ Create manually</strong> when you want full term-by-term control.</p>
-      </div>
-
-      <div class="import-arrow" aria-hidden="true">
-        <span class="arrow-circle">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </span>
-      </div>
-
-      <div class="panel-outputs">
-        <div class="panel-card">
-          <div class="output-label accent">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
-            Flashcard
-          </div>
-          <p class="output-q">{{ mode.flashcard_front }}</p>
-          <div class="output-answer">{{ mode.flashcard_back }}</div>
-        </div>
-
-        <div class="panel-card">
-          <div class="output-label amber">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
-            Learn Quiz
-          </div>
-          <p class="output-q">{{ mode.quiz_question }}</p>
-          <div class="output-opts">
-            {% for opt in mode.quiz_options %}
-            <div class="output-opt{% if *opt == mode.quiz_answer %} is-correct{% endif %}">{{ opt }}</div>
-            {% endfor %}
-          </div>
-        </div>
-
-        <div class="panel-card span-2">
-          <div class="notes-head">
-            <div class="output-label accent">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-              Smart Notes
-            </div>
-            <span class="chip-muted">Auto-structured</span>
-          </div>
-          <ul class="notes-list">
-            {% for bullet in mode.smart_notes %}
-            <li><span class="dot-mint"></span><span>{{ bullet }}</span></li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- 4. BENTO HIGHLIGHTS -->
-<section class="section-pad-sm">
-  <div class="container bento-grid">
-    <div class="bento-card bento-amber">
-      <div class="bento-icon amber">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-      </div>
-      <h3>Focus Areas</h3>
-      <p>Automatically flags tricky terms like Chemical Thermo &amp; Design Principles so you review what matters most.</p>
-    </div>
-    <div class="bento-card">
-      <div class="bento-icon accent">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-      </div>
-      <h3>Organized Folders</h3>
-      <p>Color-coded subject folders for Chemistry, Physics, and Mathematics with drag-and-drop reordering.</p>
-    </div>
-    <div class="bento-card">
-      <div class="bento-icon accent">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-      </div>
-      <h3>Smart Notes + Voice</h3>
-      <p>Clean bullet summaries paired with every deck, plus a focused editor with voice dictation support.</p>
-    </div>
-    <div class="bento-card">
-      <div class="bento-icon accent">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
-      </div>
-      <h3>Built for Commutes</h3>
-      <p>Smooth Android performance, audio readout for hands-free revision, and offline-ready saved decks.</p>
-    </div>
+    <script type="application/json" id="quizData">{{ quiz_json|safe }}</script>
+    <script type="application/json" id="flashcardsData">{{ flashcards_json|safe }}</script>
   </div>
 </section>
 
@@ -295,6 +168,7 @@
       <p class="section-desc">Real screens straight from the Android build launching on Google Play.</p>
     </div>
 
+    <p class="gallery-swipe-hint" aria-hidden="true">Swipe to preview screens →</p>
     <div class="gallery-grid">
       {% for shot in gallery %}
       <article class="gallery-card">
@@ -313,27 +187,6 @@
       </article>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<!-- 6. INTERACTIVE QUICK PRACTICE QUIZ & FLASHCARD -->
-<section id="practice" class="section-pad">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-badge">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-        Quick Practice
-      </div>
-      <h2 class="section-title">Test drive the <span class="accent">quiz experience</span></h2>
-      <p class="section-desc">Try both the adaptive MCQ quiz and the swipeable 3D flashcard deck straight from Modern Physics &amp; Organic Chemistry.</p>
-    </div>
-
-    <div class="practice-grid">
-      <div class="quiz-card" id="quizWidget"></div>
-      <div class="fc-shell" id="flashcardWidget"></div>
-    </div>
-    <script type="application/json" id="quizData">{{ quiz_json|safe }}</script>
-    <script type="application/json" id="flashcardsData">{{ flashcards_json|safe }}</script>
   </div>
 </section>
 
@@ -410,11 +263,29 @@
           </ul>
         </div>
 
+        {% if tier.highlighted %}
+        <div class="tier-wallet-cta">
+          <button type="button" class="wallet-pay-btn tier-cta" data-open-waitlist="pricing_{{ tier.id }}" aria-label="{{ tier.cta_label }}">
+            <span class="wallet-card-back" aria-hidden="true"></span>
+            <span class="wallet-card-mid" aria-hidden="true">
+              <span class="wallet-card-num">•••• 4829</span>
+            </span>
+            <span class="wallet-pocket">
+              <span class="wallet-label">PAY</span>
+              <span class="wallet-sub">{{ tier.cta_label }}</span>
+              <span class="wallet-clasp" aria-hidden="true">
+                <span class="wallet-clasp-dot"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+        {% else %}
         <button
           type="button"
-          class="{% if tier.highlighted %}btn-primary{% else %}btn-secondary{% endif %} btn-block tier-cta"
+          class="btn-secondary btn-block tier-cta"
           data-open-waitlist="pricing_{{ tier.id }}"
         >{{ tier.cta_label }}</button>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
