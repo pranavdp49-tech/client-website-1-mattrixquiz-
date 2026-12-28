@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="legal-page">
+  <div class="container container-narrow">
+    <a href="/" class="back-pill">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to MatrixQuiz
+    </a>
+
+    <div class="legal-card">
+      <div class="modal-icon-box">
+        {% match route_key %}
+          {% when "privacy" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          {% when "terms" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          {% when "delete-account" %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          {% else %}<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        {% endmatch %}
+      </div>
+      <h1 class="legal-title">{{ title }}</h1>
+      <p class="legal-meta">Last updated: {{ updated }} · {{ cfg.app_name }}</p>
+
+      <div class="legal-body">
+        {% match route_key %}
+          {% when "privacy" %}
+            <p>{{ cfg.app_name }} (“we”, “our”, “us”) respects your privacy. This policy explains what information is processed when you use the {{ cfg.app_name }} Android application and website.</p>
+            <h2>1. Study Material You Import</h2>
+            <p>When you use Scan, Image, Docx, or Paste import tools, your content is processed solely to generate your requested flashcards, quizzes, and Smart Notes. Study sets default to Private.</p>
+            <h2>2. Account &amp; Waitlist Data</h2>
+            <p>If you create an account or join our launch waitlist, we collect only the basic details needed (such as your email address and display name) to sync your library or send launch updates.</p>
+            <h2>3. Payments &amp; Subscriptions</h2>
+            <p>Paid subscriptions (MatrixQuiz Pro and Exam Pass) are billed securely through Google Play Billing. We do not store your credit card or UPI details.</p>
+            <h2>4. Contact</h2>
+            <p>For any privacy questions, email us at <a class="legal-link" href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a>.</p>
+          {% when "terms" %}
+            <p>By using {{ cfg.app_name }}, you agree to these Terms of Service. Please review them carefully before using AI-generated study tools.</p>
+            <h2>1. Educational Use</h2>
+            <p>AI-generated flashcards, quizzes, and Smart Notes are provided to assist learning. Always verify critical formulas, dates, and definitions against your official course material.</p>
+            <h2>2. Subscriptions &amp; Refunds</h2>
+            <p>Pro plans renew automatically via Google Play unless canceled before the end of the billing period. Refunds follow Google Play Store policies.</p>
+            <h2>3. Acceptable Use</h2>
+            <p>You retain ownership of the notes you upload. Please do not upload unlawful content or attempt to abuse automated generation limits.</p>
+          {% when "delete-account" %}
+            <p>In compliance with Google Play Store data safety requirements, you may request permanent deletion of your {{ cfg.app_name }} account and associated study sets at any time.</p>
+            <h2>How to delete your account</h2>
+            <ol>
+              <li>Open {{ cfg.app_name }} and navigate to Settings → Account → Delete Account.</li>
+              <li>Or email <a class="legal-link" href="mailto:{{ cfg.contact_email }}?subject=Delete%20My%20MatrixQuiz%20Account">{{ cfg.contact_email }}</a> from your registered email address with the subject <strong>“Delete My MatrixQuiz Account”</strong>.</li>
+            </ol>
+            <p>All personal data and cloud-synced decks are permanently erased within 7 business days.</p>
+          {% else %}
+            <p>Have feedback, found a bug, or want to suggest a feature before launch? We'd love to hear from you.</p>
+            <div class="support-box">
+              <p class="eyebrow-xs">Direct Support Email</p>
+              <a class="support-email" href="mailto:{{ cfg.contact_email }}">{{ cfg.contact_email }}</a>
+              <p class="support-sub">Typical reply time: within 24 hours.</p>
+            </div>
+        {% endmatch %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
